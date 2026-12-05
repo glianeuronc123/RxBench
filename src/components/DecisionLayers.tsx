@@ -42,6 +42,7 @@ import {
   verifyPbmContractAnalysis,
 } from '../utils/mathVerification';
 import { CitationRef } from './CitationRef';
+import { InfoTip } from './InfoTip';
 
 interface DecisionLayersProps {
   selectedMed: MedicationBenchmark;
@@ -529,15 +530,15 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
   };
 
   return (
-    <section id="decisions" className="py-12 border-b border-slate-200 bg-white">
+    <section id="decisions" className="py-8 bg-[#F8FAFC]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Stakeholder Layer Switcher */}
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 mb-6">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-5">
           <div>
             <p className="text-xs font-medium text-slate-500">
               Stakeholder Decision Layers · {selectedMed.brandName} ({selectedMed.strengthForm}) · NDC {selectedMed.ndc11}
             </p>
-            <h2 className="font-display text-2xl font-bold text-slate-900 mt-1">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">
               Pharmacy Contracting (GPO &amp; PBM) &amp; Manufacturer Go/No-Go Analysis
             </h2>
           </div>
@@ -545,7 +546,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
           <div
             role="tablist"
             aria-label="Stakeholder decision layers"
-            className="inline-flex flex-wrap items-center p-1 bg-slate-100 rounded-md border border-slate-200"
+            className="inline-flex flex-wrap items-center p-1 bg-white rounded-md border border-slate-200"
           >
             <button
               type="button"
@@ -636,8 +637,8 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
             </div>
 
             {/* 4-Column KPI Summary Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 rounded-lg bg-white divide-y sm:divide-y-0 sm:divide-x divide-slate-200 overflow-hidden">
+              <div className="p-4">
                 <p className="text-xs font-medium text-slate-500">Effective Net Cost / Rx (Met)</p>
                 <p className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1">
                   {formatCurrency(gpoResult.netCostMetRx, 2)}
@@ -646,7 +647,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   {formatSignedPct(gpoResult.effectiveDiscountVsNadacPct, 1)} vs. NADAC ({formatCurrency(gpoResult.baselineNadacRx, 2)})
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
+              <div className="p-4">
                 <p className="text-xs font-medium text-slate-500">Annual Net Savings (Compliance Met)</p>
                 <p
                   className={`font-mono text-xl font-bold tabular-nums mt-1 ${
@@ -660,8 +661,14 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   {formatCurrency(gpoResult.netSavingsPerRxMet, 2)}/Rx · {annualVolume.toLocaleString()} Rx/yr
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
-                <p className="text-xs font-medium text-slate-500">Rebate at Risk (Missed Compliance)</p>
+              <div className="p-4">
+                <p className="text-xs font-medium text-slate-500 inline-flex items-center">
+                  Rebate at Risk
+                  <InfoTip
+                    term="Compliance Rebate at Risk"
+                    explanation="Quarterly off-invoice wholesaler rebate forfeited if the pharmacy misses the prime-vendor generic compliance minimum."
+                  />
+                </p>
                 <p className="font-mono text-xl font-bold text-amber-700 tabular-nums mt-1">
                   {formatCompactCurrency(gpoResult.rebateAtRiskAnnual)}
                 </p>
@@ -670,7 +677,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   {formatCompactCurrency(gpoResult.annualNetSavingsMissed)}/yr
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
+              <div className="p-4">
                 <p className="text-xs font-medium text-slate-500">Fee Break-Even Volume</p>
                 <p className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1">
                   {gpoResult.breakEvenMonthlyRx === null
@@ -686,7 +693,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
             {/* Interactive Controls + Visual Cost Comparison */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left 5 cols: GPO Contract Parameters */}
-              <div className="lg:col-span-5 p-5 bg-[#F8FAFC] border border-slate-200 rounded-lg flex flex-col justify-between gap-5">
+              <div className="lg:col-span-5 p-5 bg-white border border-slate-200 rounded-lg flex flex-col justify-between gap-5">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                     <h3 className="text-sm font-semibold text-slate-900">
@@ -748,7 +755,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                       step={0.5}
                       value={gpoInvoiceDiscount}
                       onChange={(e) => setGpoInvoiceDiscount(Number(e.target.value))}
-                      className="w-full"
+                      className="rx-slider"
                     />
                   </div>
 
@@ -770,7 +777,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                       step={0.5}
                       value={gpoComplianceRebate}
                       onChange={(e) => setGpoComplianceRebate(Number(e.target.value))}
-                      className="w-full"
+                      className="rx-slider"
                     />
                   </div>
 
@@ -792,7 +799,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                       step={0.25}
                       value={gpoPromptPay}
                       onChange={(e) => setGpoPromptPay(Number(e.target.value))}
-                      className="w-full"
+                      className="rx-slider"
                     />
                   </div>
 
@@ -844,7 +851,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
               </div>
 
               {/* Right 7 cols: Acquisition Cost Comparison Chart + Unit Ledger */}
-              <div className="lg:col-span-7 p-5 bg-[#F8FAFC] border border-slate-200 rounded-lg flex flex-col justify-between gap-4">
+              <div className="lg:col-span-7 p-5 bg-white border border-slate-200 rounded-lg flex flex-col justify-between gap-4">
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900">
                     Per-Prescription Net Acquisition Cost — Spot NADAC vs. GPO Scenarios
@@ -993,8 +1000,8 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
             </div>
 
             {/* 4-Column KPI Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 rounded-lg bg-white divide-y sm:divide-y-0 sm:divide-x divide-slate-200 overflow-hidden">
+              <div className="p-4">
                 <p className="text-xs font-medium text-slate-500">Net PBM Reimbursement / Rx</p>
                 <p className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1">
                   {formatCurrency(pbmResult.netReimbursementRx, 2)}
@@ -1003,7 +1010,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   After -{formatCurrency(pbmResult.clawbackRx, 2)} GER/BER clawback
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
+              <div className="p-4">
                 <p className="text-xs font-medium text-slate-500">Gross Margin / Rx</p>
                 <p
                   className={`font-mono text-xl font-bold tabular-nums mt-1 ${
@@ -1017,8 +1024,14 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   {pbmResult.grossMarginPct.toFixed(1)}% vs. {pbmUseGpoNetCost ? 'GPO Net' : 'CMS NADAC'}
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
-                <p className="text-xs font-medium text-slate-500">Net Operating Profit / Rx</p>
+              <div className="p-4">
+                <p className="text-xs font-medium text-slate-500 inline-flex items-center">
+                  Net Operating Profit / Rx
+                  <InfoTip
+                    term="Net Operating Profit (After CTD)"
+                    explanation="Gross margin minus the pharmacy's Cost to Dispense (pharmacist labor, facility, packaging, and overhead per prescription)."
+                  />
+                </p>
                 <p
                   className={`font-mono text-xl font-bold tabular-nums mt-1 ${
                     pbmResult.netProfitRx > 0
@@ -1036,8 +1049,14 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   {formatCompactCurrency(pbmResult.annualNetProfit)}
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
-                <p className="text-xs font-medium text-slate-500">Operating Break-Even Threshold</p>
+              <div className="p-4">
+                <p className="text-xs font-medium text-slate-500 inline-flex items-center">
+                  Operating Break-Even
+                  <InfoTip
+                    term="Break-Even Reimbursement Floor"
+                    explanation="Exact discount level where net PBM payment equals drug cost + dispensing overhead. Anything steeper loses money per fill."
+                  />
+                </p>
                 <p className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1">
                   {pbmResult.breakEvenOperatingDiscountPct !== null
                     ? `${pbmBenchmark} ${formatSignedPct(pbmResult.breakEvenOperatingDiscountPct, 1)}`
@@ -1055,7 +1074,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
             {/* Interactive Controls + Margin Sensitivity & Bridge */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left 5 cols: PBM Contract Inputs */}
-              <div className="lg:col-span-5 p-5 bg-[#F8FAFC] border border-slate-200 rounded-lg flex flex-col justify-between gap-4">
+              <div className="lg:col-span-5 p-5 bg-white border border-slate-200 rounded-lg flex flex-col justify-between gap-4">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                     <h3 className="text-sm font-semibold text-slate-900">
@@ -1145,15 +1164,19 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                       step={0.5}
                       value={pbmAdjustmentPct}
                       onChange={(e) => setPbmAdjustmentPct(Number(e.target.value))}
-                      className="w-full"
+                      className="rx-slider"
                     />
                   </div>
 
                   {/* GER/BER Clawback Slider */}
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1.5">
-                      <label htmlFor="pbm-clawback" className="font-medium text-slate-700">
-                        GER / BER Effective Rate True-Up Clawback
+                      <label htmlFor="pbm-clawback" className="font-medium text-slate-700 inline-flex items-center">
+                        GER / BER Effective Rate Clawback
+                        <InfoTip
+                          term="GER / BER True-Up Clawback"
+                          explanation="Generic or Brand Effective Rate reconciliation where a PBM retroactively recoups reimbursement above an aggregate contract target."
+                        />
                       </label>
                       <span className="font-mono font-semibold text-amber-800 tabular-nums">
                         -{pbmClawbackPct.toFixed(1)}%
@@ -1167,7 +1190,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                       step={0.25}
                       value={pbmClawbackPct}
                       onChange={(e) => setPbmClawbackPct(Number(e.target.value))}
-                      className="w-full"
+                      className="rx-slider"
                     />
                   </div>
 
@@ -1219,7 +1242,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
               </div>
 
               {/* Right 7 cols: Dual Visual — Margin Sensitivity Curve + Per-Rx Cost Stack */}
-              <div className="lg:col-span-7 p-5 bg-[#F8FAFC] border border-slate-200 rounded-lg flex flex-col justify-between gap-5">
+              <div className="lg:col-span-7 p-5 bg-white border border-slate-200 rounded-lg flex flex-col justify-between gap-5">
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900">
                     Operating Profit &amp; Underwater Sensitivity Across {pbmBenchmark} Contract Discounts
@@ -1285,14 +1308,14 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   </ResponsiveContainer>
                 </div>
 
-                {/* Per-Rx Reimbursement vs Cost Breakdown Bars */}
+                {/* Per-Rx Reimbursement vs Cost Breakdown (Flat hairline grid, no nested cards) */}
                 <div className="border-t border-slate-200 pt-4">
-                  <p className="text-xs font-medium text-slate-700 mb-2">
+                  <p className="text-xs font-medium text-slate-700 mb-3">
                     Per-Prescription Reimbursement vs. Pharmacy Total Cost ({selectedMed.packageDescription})
                   </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
                     {pbmBridgeData.map((item) => (
-                      <div key={item.label} className="p-2.5 bg-white border border-slate-200 rounded-md">
+                      <div key={item.label} className="py-1 sm:px-3 first:sm:pl-0 last:sm:pr-0">
                         <p className="text-[11px] text-slate-500">{item.label}</p>
                         <p className="font-mono text-sm font-bold text-slate-900 tabular-nums mt-0.5">
                           {formatCurrency(item.value, 2)}
@@ -1351,9 +1374,15 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
             </div>
 
             {/* 4-Column KPI Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
-                <p className="text-xs font-medium text-slate-500">Blended Net Realized Price</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 rounded-lg bg-white divide-y sm:divide-y-0 sm:divide-x divide-slate-200 overflow-hidden">
+              <div className="p-4">
+                <p className="text-xs font-medium text-slate-500 inline-flex items-center">
+                  Blended Net Price
+                  <InfoTip
+                    term="Gross-to-Net (GTN) Realized Price"
+                    explanation="Average revenue kept by the manufacturer per unit after commercial PBM rebates, wholesaler fees, 340B/Medicaid discounts, and federal ceilings."
+                  />
+                </p>
                 <p className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1">
                   {formatCurrency(mfgResult.blendedNetUnit, unitDecimals)}
                   <span className="text-xs font-sans font-normal text-slate-500"> /{selectedMed.unitLabel}</span>
@@ -1362,7 +1391,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   {mfgResult.gtnRealizationPct.toFixed(1)}% of WAC (-{mfgResult.gtnDiscountPct.toFixed(1)}% GTN)
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
+              <div className="p-4">
                 <p className="text-xs font-medium text-slate-500">Unit Contribution Margin</p>
                 <p
                   className={`font-mono text-xl font-bold tabular-nums mt-1 ${
@@ -1375,8 +1404,14 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   {mfgResult.unitGrossMarginPct.toFixed(1)}% gross margin · COGS {formatCurrency(mfgUnitCogs, unitDecimals)}
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
-                <p className="text-xs font-medium text-slate-500">5-Year NPV (at {mfgWaccPct.toFixed(1)}% WACC)</p>
+              <div className="p-4">
+                <p className="text-xs font-medium text-slate-500 inline-flex items-center">
+                  5-Year NPV ({mfgWaccPct.toFixed(1)}% WACC)
+                  <InfoTip
+                    term="5-Year Net Present Value (NPV)"
+                    explanation="Sum of projected 5-year operating cash flows discounted back to today at WACC, minus upfront R&D/plant CapEx. Positive NPV supports a Go decision."
+                  />
+                </p>
                 <p
                   className={`font-mono text-xl font-bold tabular-nums mt-1 ${
                     mfgResult.npv5YrUsd > 0 ? 'text-emerald-700' : 'text-red-700'
@@ -1389,7 +1424,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   Undiscounted 5-yr: {formatCompactCurrency(mfgResult.cumulativeUndiscounted5YrUsd)}
                 </p>
               </div>
-              <div className="p-4 bg-[#F8FAFC] border border-slate-200 rounded-lg">
+              <div className="p-4">
                 <p className="text-xs font-medium text-slate-500">Payback &amp; OpEx Break-Even</p>
                 <p className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1">
                   {mfgResult.paybackYears !== null ? `${mfgResult.paybackYears.toFixed(1)} yrs` : '> 5 yrs'}
@@ -1403,7 +1438,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
             {/* Interactive Inputs + GTN & 5-Year DCF Charts */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left 5 cols: Manufacturer Economics Inputs */}
-              <div className="lg:col-span-5 p-5 bg-[#F8FAFC] border border-slate-200 rounded-lg space-y-4">
+              <div className="lg:col-span-5 p-5 bg-white border border-slate-200 rounded-lg space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                   <h3 className="text-sm font-semibold text-slate-900">
                     Launch Pricing, GTN Stack &amp; Plant Investment
@@ -1468,12 +1503,12 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                     step={1}
                     value={mfgCommRebatePct}
                     onChange={(e) => setMfgCommRebatePct(Number(e.target.value))}
-                    className="w-full"
+                    className="rx-slider"
                   />
                 </div>
 
-                {/* Payer Channel Mix (340B/Medicaid + Federal/Medicare; Commercial auto-balances to 100%) */}
-                <div className="p-3 bg-white border border-slate-200 rounded-md space-y-3">
+                {/* Payer Channel Mix (Flat hairline divider — no nested card box) */}
+                <div className="pt-3 border-t border-slate-200 space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-slate-800">Payer Channel Mix (100% Total)</span>
                     <span className="font-mono text-slate-600 tabular-nums">
@@ -1484,7 +1519,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
                       <label htmlFor="mfg-340b-mix" className="text-slate-600">
-                        340B / Medicaid Statutory Share (Net {formatCurrency(selectedMed.base340b, unitDecimals)})
+                        340B / Medicaid Share (Net {formatCurrency(selectedMed.base340b, unitDecimals)})
                       </label>
                       <span className="font-mono font-semibold text-rose-700 tabular-nums">
                         {mfg340bMixPct.toFixed(0)}%
@@ -1504,14 +1539,14 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                           setMfgFederalMixPct(100 - next340b);
                         }
                       }}
-                      className="w-full"
+                      className="rx-slider"
                     />
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
                       <label htmlFor="mfg-fed-mix" className="text-slate-600">
-                        Medicare / Federal Ceiling Share (Net {formatCurrency(selectedMed.stakeholderDefaults.manufacturer.federalNetPriceUnit, unitDecimals)})
+                        Medicare / Federal Share (Net {formatCurrency(selectedMed.stakeholderDefaults.manufacturer.federalNetPriceUnit, unitDecimals)})
                       </label>
                       <span className="font-mono font-semibold text-teal-800 tabular-nums">
                         {mfgFederalMixPct.toFixed(0)}%
@@ -1525,7 +1560,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
                       step={1}
                       value={mfgFederalMixPct}
                       onChange={(e) => setMfgFederalMixPct(Number(e.target.value))}
-                      className="w-full"
+                      className="rx-slider"
                     />
                   </div>
                 </div>
@@ -1596,7 +1631,7 @@ export const DecisionLayers: React.FC<DecisionLayersProps> = ({
               </div>
 
               {/* Right 7 cols: GTN Unit Bridge + 5-Year DCF Trajectory */}
-              <div className="lg:col-span-7 p-5 bg-[#F8FAFC] border border-slate-200 rounded-lg flex flex-col justify-between gap-5">
+              <div className="lg:col-span-7 p-5 bg-white border border-slate-200 rounded-lg flex flex-col justify-between gap-5">
                 {/* Chart A: Gross-to-Net Per Unit Bridge */}
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900">

@@ -1,47 +1,72 @@
 import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 
+export type WorkspaceTabId = 'benchmarks' | 'trends' | 'forecast' | 'decisions' | 'sources';
+
 interface HeaderProps {
+  activeTab: WorkspaceTabId;
+  onSelectTab: (tab: WorkspaceTabId) => void;
   onExportCsv: () => void;
   exportConfirmed: boolean;
 }
 
-const NAV_LINKS = [
-  { href: '#benchmarks', label: 'Benchmarks' },
-  { href: '#trends', label: 'Trends' },
-  { href: '#forecast', label: 'Forecast' },
-  { href: '#decisions', label: 'Decisions' },
-  { href: '#sources', label: 'Sources' },
+export const NAV_ITEMS: { id: WorkspaceTabId; navLabel: string; tabLabel: string }[] = [
+  { id: 'benchmarks', navLabel: 'Benchmarks', tabLabel: 'Benchmarks & Variance' },
+  { id: 'trends', navLabel: 'Trends', tabLabel: 'Price Trends' },
+  { id: 'forecast', navLabel: 'Forecast', tabLabel: '12-Month Forecast' },
+  { id: 'decisions', navLabel: 'Decisions', tabLabel: 'GPO, PBM & Manufacturer' },
+  { id: 'sources', navLabel: 'Sources', tabLabel: 'Sources & Math Audit' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({ onExportCsv, exportConfirmed }) => {
+export const Header: React.FC<HeaderProps> = ({
+  activeTab,
+  onSelectTab,
+  onExportCsv,
+  exportConfirmed,
+}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = (id: WorkspaceTabId) => {
+    onSelectTab(id);
+    setMobileOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
-        <a
-          href="#benchmarks"
-          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+        <button
+          type="button"
+          onClick={() => handleNavClick('benchmarks')}
+          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
         >
           RxBench
-        </a>
+        </button>
 
         {/* Zone 2: 5 concise single-line nav links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden md:flex items-center gap-7 text-sm font-medium"
         >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="hover:text-slate-900 hover:underline underline-offset-4 decoration-slate-300 transition-colors whitespace-nowrap shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 ${
+                  isActive
+                    ? 'text-slate-950 font-semibold underline underline-offset-8 decoration-2 decoration-teal-700'
+                    : 'text-slate-600 hover:text-slate-900 hover:underline underline-offset-8 decoration-slate-300'
+                }`}
+              >
+                {item.navLabel}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Zone 3: 1 primary action */}
@@ -72,16 +97,23 @@ export const Header: React.FC<HeaderProps> = ({ onExportCsv, exportConfirmed }) 
           aria-label="Mobile navigation"
           className="md:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-col gap-1"
         >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="py-2.5 px-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-md"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavClick(item.id)}
+                className={`text-left py-2.5 px-3 text-sm rounded-md cursor-pointer ${
+                  isActive
+                    ? 'bg-slate-900 text-white font-semibold'
+                    : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50 font-medium'
+                }`}
+              >
+                {item.tabLabel}
+              </button>
+            );
+          })}
         </nav>
       )}
     </header>

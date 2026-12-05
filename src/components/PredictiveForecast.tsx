@@ -27,6 +27,7 @@ import {
   verifyForecastSeries,
 } from '../utils/mathVerification';
 import { CitationRef } from './CitationRef';
+import { InfoTip } from './InfoTip';
 
 interface PredictiveForecastProps {
   selectedMed: MedicationBenchmark;
@@ -112,20 +113,20 @@ export const PredictiveForecast: React.FC<PredictiveForecastProps> = ({
   }, [selectedMed, series, adjustmentPct, dispensingFee, annualVolume, includeAmp340b]);
 
   return (
-    <section id="forecast" className="py-12 border-b border-slate-200 bg-[#F8FAFC]">
+    <section id="forecast" className="py-8 bg-[#F8FAFC]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
           <div>
             <p className="text-xs font-medium text-slate-500">
-              12-Month Forward Cost Projection · OLS Regression &amp; Regulatory Scenario Modeling
+              12-Month Forward Cost Projection · OLS Regression &amp; Regulatory Scenarios
             </p>
-            <h2 className="font-display text-2xl font-bold text-slate-900 mt-1">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">
               Predictive Cost Analysis &amp; Budget Exposure
             </h2>
           </div>
-          <p className="text-xs text-slate-500 max-w-md">
+          <p className="text-xs text-slate-600 max-w-md">
             Combines observed 24-month historical drift with policy/market scenario shocks and 80%/95% prediction intervals for{' '}
-            <span className="font-mono text-slate-800">
+            <span className="font-mono font-semibold text-slate-900">
               {activeBenchmark} {formatSignedPct(adjustmentPct, 0)}
             </span>
             .
@@ -293,22 +294,34 @@ export const PredictiveForecast: React.FC<PredictiveForecastProps> = ({
             </div>
 
             {/* Statistical Diagnostics Footer */}
-            <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-4 text-xs">
+            <div className="mt-4 pt-4 border-t border-slate-200 grid grid-cols-3 gap-4 text-xs">
               <div>
-                <span className="text-slate-500 block">Historical OLS Slope</span>
-                <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                <span className="text-slate-500 inline-flex items-center">
+                  Historical OLS Slope
+                  <InfoTip
+                    term="Annualized OLS Slope"
+                    explanation="Linear best-fit annual rate of change calculated across the past 24 months of observed prices before adding scenario shocks."
+                  />
+                </span>
+                <span className="font-mono font-semibold text-slate-900 tabular-nums block mt-0.5">
                   {formatSignedPct(summary.annualizedSlopePct, 2)} / yr
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 block">Model Fit (R²)</span>
-                <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                <span className="text-slate-500 inline-flex items-center">
+                  Model Fit (R²)
+                  <InfoTip
+                    term="R-Squared (R²)"
+                    explanation="Measures how closely past prices followed a straight trend line (1.00 = perfectly steady trend, lower = more monthly volatility)."
+                  />
+                </span>
+                <span className="font-mono font-semibold text-slate-900 tabular-nums block mt-0.5">
                   {summary.rSquared.toFixed(3)}
                 </span>
               </div>
               <div>
                 <span className="text-slate-500 block">Scenario Authority</span>
-                <span className="font-medium text-slate-900">
+                <span className="font-medium text-slate-900 block mt-0.5">
                   {activeScenario.label}
                   <CitationRef
                     id={activeScenario.regulatoryCitationId}
@@ -331,8 +344,8 @@ export const PredictiveForecast: React.FC<PredictiveForecastProps> = ({
                 {activeScenario.label}.
               </p>
 
-              {/* Volume Input & Presets */}
-              <div className="mt-4 p-4 bg-[#F8FAFC] border border-slate-200 rounded-md">
+              {/* Volume Input & Presets (Flat hairline divider — no nested card box) */}
+              <div className="mt-4 pt-4 pb-4 border-y border-slate-200">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <label
                     htmlFor="annual-rx-volume"
@@ -355,7 +368,7 @@ export const PredictiveForecast: React.FC<PredictiveForecastProps> = ({
                     const v = parseInt(e.target.value, 10);
                     onChangeAnnualVolume(Number.isFinite(v) ? Math.max(10, Math.min(1000000, v)) : 100);
                   }}
-                  className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-200 rounded-md text-slate-900 focus:outline-none focus:border-teal-700"
+                  className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:border-teal-700"
                 />
                 <div className="grid grid-cols-4 gap-1.5 mt-2.5">
                   {VOLUME_PRESETS.map((preset) => (
@@ -363,10 +376,10 @@ export const PredictiveForecast: React.FC<PredictiveForecastProps> = ({
                       key={preset}
                       type="button"
                       onClick={() => onChangeAnnualVolume(preset)}
-                      className={`py-1 text-xs font-mono tabular-nums rounded border transition-colors cursor-pointer ${
+                      className={`py-1.5 text-xs font-mono tabular-nums rounded border transition-colors cursor-pointer ${
                         annualVolume === preset
                           ? 'bg-slate-900 text-white border-slate-900'
-                          : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:text-slate-900 hover:bg-slate-100'
                       }`}
                     >
                       {preset.toLocaleString()}

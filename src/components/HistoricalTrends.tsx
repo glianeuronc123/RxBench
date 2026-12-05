@@ -504,15 +504,15 @@ export const HistoricalTrends: React.FC<HistoricalTrendsProps> = ({
     hoveredSeries === null || hoveredSeries === key ? 1 : 0.22;
 
   return (
-    <section id="trends" className="py-12 border-b border-slate-200 bg-white">
+    <section id="trends" className="py-8 bg-[#F8FAFC]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Primary AWP / WAC / NADAC / AMP / 340B Dataset Toggle */}
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 mb-6">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-5">
           <div>
             <p className="text-xs font-medium text-slate-500">
               Verified Historical Pricing Series · {periodStats.startMonth} – {periodStats.endMonth}
             </p>
-            <h2 className="font-display text-2xl font-bold text-slate-900 mt-1">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">
               Historical Pricing Trends Across All Three Medications
             </h2>
           </div>
@@ -546,20 +546,6 @@ export const HistoricalTrends: React.FC<HistoricalTrendsProps> = ({
                 );
               })}
             </div>
-
-            {/* Dedicated AMP & 340B Visibility Toggle */}
-            <button
-              type="button"
-              onClick={onToggleAmp340b}
-              aria-pressed={includeAmp340b}
-              className={`px-3 py-2 text-xs font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                includeAmp340b
-                  ? 'bg-violet-50 text-violet-900 border-violet-300 hover:bg-violet-100'
-                  : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900'
-              }`}
-            >
-              AMP &amp; 340B: {includeAmp340b ? 'On' : 'Off'}
-            </button>
 
             {/* Chart Mode Switcher: All 3 Meds Indexed vs Single Med USD */}
             <div
@@ -619,7 +605,7 @@ export const HistoricalTrends: React.FC<HistoricalTrendsProps> = ({
         </div>
 
         {/* Main Interactive Historical Chart Container */}
-        <div className="border border-slate-200 rounded-lg bg-[#F8FAFC] p-4 sm:p-6">
+        <div className="border border-slate-200 rounded-lg bg-white p-4 sm:p-6">
           {/* Sub-header & View-Specific Options */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-200">
             <div>
