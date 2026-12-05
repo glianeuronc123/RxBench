@@ -54,7 +54,8 @@ export interface MedicationBenchmark {
   ndc11: string;
   manufacturer: string;
   therapeuticClass: string;
-  marketTier: 'Single-Source Brand' | 'Specialty Biologic' | 'Multi-Source Generic';
+  marketTier: 'Single-Source Brand' | 'Brand-Only Specialty Biologic' | 'Multi-Source Generic';
+  selectionRationale: string;
   unitLabel: string;
   packageSize: number;
   packageDescription: string;
@@ -257,6 +258,8 @@ export const MEDICATIONS: MedicationBenchmark[] = [
     manufacturer: 'Bristol-Myers Squibb / Pfizer',
     therapeuticClass: 'Direct Factor Xa Inhibitor (Anticoagulant)',
     marketTier: 'Single-Source Brand',
+    selectionRationale:
+      'Demonstrates single-source brand pricing where list AWP/WAC track tightly while 2026 IRA Medicare MFP and 340B statutory discounts create steep federal-to-commercial spreads.',
     unitLabel: 'tablet',
     packageSize: 60,
     packageDescription: '60-tablet bottle (30-day supply at BID dosing)',
@@ -493,7 +496,9 @@ export const MEDICATIONS: MedicationBenchmark[] = [
     ndc11: '00074-0554-02',
     manufacturer: 'AbbVie Inc.',
     therapeuticClass: 'TNF-Alpha Antagonist (Specialty Biologic)',
-    marketTier: 'Specialty Biologic',
+    marketTier: 'Brand-Only Specialty Biologic',
+    selectionRationale:
+      'Demonstrates a brand-only reference biologic holding high list WAC against biosimilars, driving deep commercial PBM rebates and triggering the $0.01 HRSA 340B penny pricing floor.',
     unitLabel: 'pen',
     packageSize: 2,
     packageDescription: '2-pen carton (28-day maintenance supply)',
@@ -731,6 +736,8 @@ export const MEDICATIONS: MedicationBenchmark[] = [
     manufacturer: 'Viatris / Multi-Source Generic',
     therapeuticClass: 'HMG-CoA Reductase Inhibitor (Statin)',
     marketTier: 'Multi-Source Generic',
+    selectionRationale:
+      'Demonstrates multi-source generic competition where legacy published AWP stays elevated while actual retail NADAC, AMP, and 13% generic 340B compress to pennies per tablet.',
     unitLabel: 'tablet',
     packageSize: 90,
     packageDescription: '90-tablet bottle (90-day maintenance fill)',

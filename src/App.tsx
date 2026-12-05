@@ -224,7 +224,15 @@ export default function App() {
             </div>
           </div>
 
-          {/* 3-Medication Selector Strip — Always reachable regardless of active view */}
+          {/* 3-Medication Selector Strip — Illustrative Case Study Archetypes */}
+          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-xs font-semibold text-slate-700">
+              3 Illustrative Case Examples — Selected to Contrast Distinct U.S. Drug Pricing Mechanics
+            </span>
+            <span className="text-xs text-slate-500">
+              Single-Source Brand · Brand-Only Specialty Biologic · Multi-Source Generic
+            </span>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {MEDICATIONS.map((med) => {
               const isSelected = med.id === selectedMed.id;
@@ -234,30 +242,41 @@ export default function App() {
                   type="button"
                   onClick={() => handleSelectMed(med.id)}
                   aria-pressed={isSelected}
-                  className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                  className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
                     isSelected
                       ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-[#F8FAFC] text-slate-900 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-display text-base font-bold truncate">
-                      {med.brandName}
-                    </span>
-                    <span
-                      className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                        isSelected ? 'text-slate-300' : 'text-slate-500'
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-display text-base font-bold truncate">
+                        {med.brandName}
+                      </span>
+                      <span
+                        className={`font-mono text-[11px] tabular-nums shrink-0 ${
+                          isSelected ? 'text-slate-300' : 'text-slate-500'
+                        }`}
+                      >
+                        NDC {med.ndc11}
+                      </span>
+                    </div>
+                    <p
+                      className={`text-xs mt-0.5 truncate ${
+                        isSelected ? 'text-slate-300' : 'text-slate-600'
                       }`}
                     >
-                      NDC {med.ndc11}
-                    </span>
+                      {med.marketTier} · {med.genericName} {med.strengthForm}
+                    </p>
                   </div>
                   <p
-                    className={`text-xs mt-0.5 truncate ${
-                      isSelected ? 'text-slate-300' : 'text-slate-600'
+                    className={`text-xs leading-relaxed mt-2.5 pt-2.5 border-t ${
+                      isSelected
+                        ? 'border-slate-700 text-slate-200'
+                        : 'border-slate-200 text-slate-600'
                     }`}
                   >
-                    {med.genericName} · {med.strengthForm} · {med.marketTier}
+                    {med.selectionRationale}
                   </p>
                 </button>
               );
