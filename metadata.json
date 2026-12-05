@@ -1,0 +1,6 @@
+{
+  "name": "RxBench — Pharmaceutical Pricing Benchmark",
+  "description": "Pharmaceutical pricing benchmark and variance analytics platform comparing AWP, WAC, and NADAC across national wholesale datasets with ±5–20% adjustment modeling, historical trends, predictive cost analysis, and regulatory citations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
